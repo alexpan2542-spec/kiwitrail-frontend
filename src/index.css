@@ -1,0 +1,102 @@
+/* Same base as NZ Schools & Suburbs (Google Maps greys), with green instead of blue. */
+:root {
+  font-family: Roboto, system-ui, 'Segoe UI', Arial, sans-serif;
+  color: #202124;
+  color-scheme: light; /* the map is light, so keep inputs light too */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Green theme */
+  --green: #3f5a24;        /* card header, buttons */
+  --green-hover: #344b1d;
+  --green-text: #3b5a1e;   /* green text on a light background */
+  --green-soft: #e9f1dc;   /* checked chips, highlighted rows */
+  --green-soft-hover: #dce8c8;
+  --green-focus: #5f8a2f;  /* keyboard focus ring */
+  --selected: #d6247a;     /* the selected item on the map (SELECTED_COLOR in iconShapes.ts) */
+  --like: #e0245e;         /* a liked heart (pink-red, like Twitter's) */
+  --like-soft: #fce8ef;
+
+  /* Greys (same as Schools & Suburbs) */
+  --text: #202124;
+  --text-muted: #5f6368;
+  --text-light: #70757a;
+  --border: #dadce0;
+  --hover: #f1f3f4;
+
+  --card-radius: 16px;
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Let the app fill the whole browser window */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Chips: small round buttons (the Filters button) and choices in the filter
+   panel. A choice is a <label class="chip"> around a hidden checkbox or radio
+   button; it turns green when its input is checked. */
+.chip {
+  /* The hidden input inside is position: absolute; this keeps it inside its
+     chip. Without it, the input is placed by a box further up (the filter
+     panel), does not scroll with the chip, and clicking the chip makes the
+     browser scroll the whole panel to show the focused input. */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: #3c4043;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.chip:hover {
+  background: var(--hover);
+}
+
+.chip--checked,
+.chip:has(input:checked) {
+  background: var(--green-soft);
+  border-color: var(--green-soft);
+  color: var(--green-text);
+}
+
+.chip--checked:hover,
+.chip:has(input:checked):hover {
+  background: var(--green-soft-hover);
+}
+
+/* Keyboard focus: the input is hidden, so show the ring on its chip */
+.chip:focus-visible,
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* Hidden on screen, but still read by screen readers and reachable by keyboard */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,104 @@
+/* The result panel: under the search card in the left column (MapPage.css).
+   It takes the rest of the column's height. Give the content inside it
+   overflow-y: auto to make it scroll. */
+.result-panel {
+  flex: 1 1 auto;
+  min-height: 0; /* lets a flex child shrink, so its content can scroll */
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+}
+
+/* The list part (message + cards). A column, so the cards can scroll */
+.result-panel__results {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* display: flex above would beat the hidden attribute: hide it again */
+.result-panel__results[hidden] {
+  display: none;
+}
+
+.result-panel__message {
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* The cards and the "Show more" button scroll inside the panel; the message
+   line stays on top */
+.result-panel__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.result-panel__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result-panel__more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+
+.result-panel__more-error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.result-panel__more-button {
+  height: 36px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--green-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.result-panel__more-button:hover:not(:disabled) {
+  background: var(--green-soft);
+  border-color: var(--green-soft);
+}
+
+.result-panel__more-button:disabled {
+  color: var(--text-light);
+  cursor: default;
+}
+
+.result-panel__more-button:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* Phones: a sheet at the bottom of the screen, half the screen at most */
+@media (max-width: 640px) {
+  .result-panel {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: 45vh;
+  }
+}

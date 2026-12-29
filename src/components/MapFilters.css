@@ -1,0 +1,34 @@
+/* The Filters button, and later the small labels after it, in one row.
+   The chip styles themselves are in index.css (the filter panel uses them too).
+   position: relative = the filter panel floats just under this row. */
+.map-filters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap; /* labels go to a second line on narrow screens */
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-toggle {
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+.filter-toggle__icon {
+  flex: none;
+}
+
+/* The small labels after the Filters button: only text, to tell what is
+   picked. Smaller and lighter than the button, so the button stays the main
+   thing in the row. */
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 12px;
+  white-space: nowrap;
+}

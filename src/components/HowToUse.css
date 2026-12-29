@@ -1,0 +1,247 @@
+/* "How to use KiwiTrail" (HowToUse.tsx): numbered steps, a small picture on
+   the left and the words on the right. */
+.howto {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto__step {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.howto__step + .howto__step {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.howto__step h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.howto__number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* Phones: the picture above the words */
+@media (max-width: 480px) {
+  .howto__step {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- The pictures ---- */
+.demo {
+  position: relative;
+  width: 160px;
+  height: 100px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 11px;
+  user-select: none;
+}
+
+.demo__ground,
+.demo__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Placed by its centre (At in HowToUse.tsx) */
+.demo__at {
+  position: absolute;
+  display: grid;
+  transform: translate(-50%, -50%);
+}
+
+.demo__cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 600;
+}
+
+.demo__grade {
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* The selected marker: the magenta ring, as on the map */
+.demo__selected > svg {
+  border-radius: 3px;
+  outline: 2.5px solid var(--selected);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.demo__pointer {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.demo__tooltip {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: #222;
+  white-space: nowrap;
+}
+
+.demo__move {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.demo__pin {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+/* Pictures without a map: a light panel */
+.demo--plain {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: var(--hover);
+}
+
+.demo__search {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: var(--text);
+}
+
+.demo__caret {
+  width: 1px;
+  height: 12px;
+  margin-left: 1px;
+  background: var(--text);
+  animation: demo-blink 1s steps(1) infinite;
+}
+
+@keyframes demo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo__caret {
+    animation: none;
+  }
+}
+
+.demo__suggestions {
+  margin: 0;
+  padding: 3px 0;
+  list-style: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.demo__suggestions li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.demo__suggestions li > svg {
+  flex: none;
+}
+
+/* A name too long for the small picture ends with "…" */
+.demo__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo__suggestions li:first-child {
+  background: var(--green-soft);
+}
+
+.demo--buttons {
+  gap: 2px;
+  padding: 6px 10px;
+}
+
+.demo__button-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.demo__button {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  background: #fff;
+  background-clip: padding-box;
+  font-size: 10px;
+}
+
+.demo--actions {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px 6px;
+}
+
+.demo__action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.demo__action--on {
+  color: var(--like);
+}
+
+.demo__action--on path {
+  fill: currentColor;
+}

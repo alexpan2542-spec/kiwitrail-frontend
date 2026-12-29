@@ -1,0 +1,150 @@
+/* The photos at the top of the detail page (PhotoCarousel.tsx) */
+.photo-carousel {
+  margin: 12px 16px 0;
+}
+
+.photo-carousel__frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden; /* rounds the corners of every slide */
+  background: var(--hover);
+}
+
+/* The row of slides: scrolls sideways and stops on whole slides */
+.photo-carousel__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* the dots and the counter show where you are */
+}
+
+.photo-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-carousel__track:focus-visible {
+  outline: 3px solid var(--green-focus);
+  outline-offset: -3px;
+}
+
+.photo-carousel__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.photo-carousel__slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* "No derivatives" photos: the whole photo, on the grey box (no cropping) */
+.photo-carousel__slide img.is-whole {
+  object-fit: contain;
+}
+
+.photo-carousel__credit a {
+  color: inherit;
+}
+
+/* Round white arrow buttons on the photo's sides */
+.photo-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.photo-carousel__arrow--prev {
+  left: 8px;
+}
+
+.photo-carousel__arrow--next {
+  right: 8px;
+}
+
+/* At the first or last photo: hidden, but still in place for the layout */
+.photo-carousel__arrow:disabled {
+  visibility: hidden;
+}
+
+.photo-carousel__arrow:hover {
+  background: #fff;
+}
+
+.photo-carousel__arrow:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* "2 / 3" in the corner */
+.photo-carousel__count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+}
+
+/* The credit on the left, the dots on the right */
+.photo-carousel__below {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.photo-carousel__credit {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.photo-carousel__dots {
+  display: flex;
+}
+
+/* An 18px button (easier to hit than the dot) with a small dot in the middle */
+.photo-carousel__dots button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.photo-carousel__dots button::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.photo-carousel__dots button[aria-current="true"]::before {
+  background: var(--green);
+}
+
+.photo-carousel__dots button:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: -2px;
+  border-radius: 50%;
+}

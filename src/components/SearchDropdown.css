@@ -1,0 +1,66 @@
+/* The list hangs under the search bar and floats over the result panel and the map.
+   SearchBar shows it while the user is typing. */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 1;
+
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 8px 0;
+
+  background: #fff;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 12px rgba(32, 33, 36, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* A row: the marker on the left, name and subtitle stacked on the right */
+.search-dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 20px 8px 16px;
+  cursor: pointer;
+}
+
+.search-dropdown__option > span:first-child {
+  flex: none; /* the marker keeps its size */
+}
+
+.search-dropdown__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.search-dropdown__option:hover,
+.search-dropdown__option.is-active {
+  background: var(--green-soft);
+}
+
+.search-dropdown__name {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.search-dropdown__name strong {
+  font-weight: 600;
+}
+
+.search-dropdown__subtitle {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* "Searching…", "No results for …" */
+.search-dropdown__message {
+  margin: 0;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: var(--text-muted);
+}

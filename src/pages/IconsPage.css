@@ -1,0 +1,106 @@
+/* The app sets the page to the window's height for the map; this page scrolls */
+.icons-page {
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 32px 24px 64px;
+  color: var(--text);
+}
+
+.icons-page h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.icons-page__intro {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+.icons-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icons-page__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.icons-page__card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.icons-page__letter {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.icons-page__idea {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.icons-page__row {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.icons-page__line {
+  color: var(--green-text);
+}
+
+/* A strip of map colour behind the markers */
+.icons-page__map {
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #e8eedf;
+}
+
+.icons-page__badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  color: #fff;
+}
+
+.icons-page__badge--circle {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.icons-page__badge--square {
+  border-radius: 2.5px;
+}
+
+.icons-page__card-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}

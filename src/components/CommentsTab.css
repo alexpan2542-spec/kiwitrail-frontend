@@ -1,0 +1,226 @@
+/* The detail page's Comments tab (CommentsTab.tsx). */
+.comments {
+  padding-top: 4px;
+}
+
+.comments__note,
+.comments__sign-in {
+  margin: 12px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.comments__sign-in {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--hover);
+}
+
+/* ---- Writing ---- */
+.comments__form {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.comments__form-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.comments__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  resize: vertical;
+}
+
+.comments__textarea:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+.comments__form-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.comments__error {
+  margin-right: auto; /* on the left; counter and buttons on the right */
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.comments__counter {
+  font-size: 12px;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.comments__counter--full {
+  color: #b3261e;
+}
+
+.comments__post {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.comments__post:hover:not(:disabled) {
+  background: var(--green-hover);
+}
+
+.comments__post:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.comments__post:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* ---- The list ---- */
+.comments__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comment {
+  display: flex;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.comments__avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--hover);
+}
+
+.comments__avatar--letter {
+  display: grid;
+  place-items: center;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.comment__main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.comment__meta {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.comment__author {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.comment__body {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  white-space: pre-line; /* the user's line breaks */
+  overflow-wrap: anywhere; /* a very long word or link doesn't overflow */
+}
+
+/* A long comment: the first 6 lines, then "Show more" */
+.comment__body--cut {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.comment__actions,
+.comment__confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.comment__confirm > span:first-child {
+  color: var(--text);
+}
+
+/* Small text buttons: Edit, Delete, Show more, Cancel */
+.comment__link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.comment__link:hover:not(:disabled) {
+  color: var(--green-text);
+  text-decoration: underline;
+}
+
+.comment__link:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.comment__link--danger,
+.comment__link--danger:hover:not(:disabled) {
+  color: #b3261e;
+  font-weight: 500;
+}
+
+.comments__more {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--green-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.comments__more:hover:not(:disabled) {
+  background: var(--hover);
+}

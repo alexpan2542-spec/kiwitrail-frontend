@@ -1,0 +1,70 @@
+/* TEMPORARY: the /3d-demo page */
+.demo3d {
+  position: fixed;
+  inset: 0;
+}
+
+.demo3d__map {
+  position: absolute;
+  inset: 0;
+}
+
+.demo3d__panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  max-width: 300px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--card-shadow);
+  font-size: 14px;
+}
+
+.demo3d__panel h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.demo3d__hint,
+.demo3d__message {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.demo3d__message {
+  margin: 10px 0 0;
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+.demo3d__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo3d__presets button {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.demo3d__presets button.is-on {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+.demo3d__slider {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 13px;
+}

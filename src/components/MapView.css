@@ -1,0 +1,86 @@
+.map-view {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- The common bottom line ----------
+   The result panel, the scale bar (MapScaleBar.css), the zoom buttons and
+   the Lat/Lng bar all end 28 px above the bottom (--map-bottom). The ©
+   credit line sits under them, at the very bottom right. */
+.map-view {
+  --map-bottom: 28px;
+}
+
+/* Bottom right: the corner (map controls + zoom) ends on the line... */
+.map-view .leaflet-bottom.leaflet-right {
+  bottom: var(--map-bottom);
+}
+
+.map-view .leaflet-bottom.leaflet-right .leaflet-control-zoom {
+  margin-bottom: 0;
+}
+
+/* ...and the credit line leaves the corner's stack: it goes under it, at the
+   bottom of the map (the corner is its positioning box) */
+.map-view .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--map-bottom));
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  /* Long credits (Satellite) may wrap on a small screen */
+  .map-view .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+    white-space: normal;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+  }
+}
+
+/* ---------- Square map buttons ----------
+   Locate and map type: the same look as Leaflet's zoom buttons
+   (.leaflet-touch .leaflet-bar a): a 30 px white square in a 2 px
+   see-through border, 4 px corners. */
+.map-control-button {
+  display: grid;
+  place-items: center;
+  box-sizing: content-box;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: #fff;
+  background-clip: padding-box;
+  color: #000;
+  cursor: pointer;
+}
+
+.map-control-button:hover,
+.map-control-button.is-open {
+  background-color: #f4f4f4;
+}
+
+.map-control-button:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* Locate on top, map type under it, 10 px apart (Leaflet's gap) */
+.map-corner-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* A map button with a word instead of an icon ("3D") */
+.map-control-button--text {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}

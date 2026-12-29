@@ -1,0 +1,155 @@
+/* The 3D map (Map3DView): fills the page under the side column, like the
+   Leaflet map it replaces while 3D is on. */
+.map3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* above the (hidden) Leaflet map, under the side column */
+  font-family: inherit;
+}
+
+/* MapLibre's bottom-right corner on the same line as the 2D map's buttons
+   (--map-bottom, MapView.css): the attribution goes under them */
+.map3d .maplibregl-ctrl-bottom-right {
+  bottom: 18px;
+  right: 0;
+}
+
+/* MapLibre's button groups (zoom/compass and 2D) made to look like the 2D
+   map's buttons (.map-control-button, MapView.css): 30px white squares,
+   2px light border, no shadow, 10px apart */
+.map3d .maplibregl-ctrl-bottom-right .maplibregl-ctrl {
+  margin: 0 10px 10px 0;
+}
+
+.map3d .maplibregl-ctrl-group {
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: #fff;
+  background-clip: padding-box;
+  box-shadow: none;
+}
+
+.map3d .maplibregl-ctrl-group button {
+  width: 30px;
+  height: 30px;
+}
+
+.map3d .maplibregl-ctrl-group button:not(:disabled):hover {
+  background-color: #f4f4f4;
+}
+
+.map3d .map3d__switch-button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* The selected hut or campsite: a pink dot with a white ring */
+.map3d__point {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* The nearby pins (map/pins3d.ts): the tip is on the spot, the item's white
+   icon in the round head. MapLibre places the button. */
+.pin3d {
+  position: relative;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit; /* a button doesn't take the page's font by itself */
+  cursor: pointer;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+.pin3d svg {
+  display: block;
+}
+
+.pin3d__icon {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 14px;
+  height: 14px;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* Bigger on hover: only the drop and icon, not the name label */
+.pin3d svg,
+.pin3d__icon {
+  transition: transform 0.12s ease;
+  transform-origin: 14px 36px; /* the tip stays on the spot */
+}
+
+.pin3d__icon {
+  transform-origin: 7px 30px;
+}
+
+.pin3d:hover svg,
+.pin3d:hover .pin3d__icon,
+.pin3d:focus-visible svg,
+.pin3d:focus-visible .pin3d__icon {
+  transform: scale(1.12);
+}
+
+/* The name, above the pin on hover or keyboard focus: the same white box
+   as the 2D map's tooltip (Leaflet's), with a little arrow */
+.pin3d__name {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 220px;
+  padding: 6px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  color: #222;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pin3d__name::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #fff;
+}
+
+.pin3d:hover .pin3d__name,
+.pin3d:focus-visible .pin3d__name {
+  visibility: visible;
+}
+
+/* The pin under the mouse above its neighbours, so its name is not hidden */
+.maplibregl-marker:has(.pin3d:hover),
+.maplibregl-marker:has(.pin3d:focus-visible) {
+  z-index: 3;
+}
+
+.pin3d:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* The selected pin above the others */
+.maplibregl-marker:has(.pin3d--selected) {
+  z-index: 2;
+}
+

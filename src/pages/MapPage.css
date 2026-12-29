@@ -1,0 +1,72 @@
+/* The app is the positioning box: the map fills it, panels float on top */
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The left column (like Google Maps): search card on top, result panel under it.
+   It floats over the map. It lets clicks through where it has no card, so the
+   map under an empty part of the column still works. */
+.side-column {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  bottom: 28px; /* above Leaflet's attribution line */
+  z-index: 1000; /* Leaflet uses z-index 400–1000; stay on top of the map */
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 400px;
+  pointer-events: none;
+}
+
+.side-column > * {
+  pointer-events: auto;
+}
+
+/* Top right of the page, like Google's own apps. Above the side column, so
+   its menu is never under the column on phones. */
+.map-account {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1001;
+}
+
+/* Phones: the column is the full width */
+@media (max-width: 640px) {
+  .side-column {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+  }
+
+  /* The column covers the whole top, so the account sits on the right end of
+     its green header (the header keeps that end free: SearchPanel.css) */
+  .map-account {
+    top: 18px;
+    right: 24px;
+  }
+}
+
+/* 3D on: the Leaflet map (and its scale, coordinates and buttons) is hidden
+   but kept, so "2D" brings it back at once. visibility, not display: Leaflet
+   keeps its size. */
+.app--3d .map-view {
+  visibility: hidden;
+}
+
+/* While MapLibre downloads (the first time 3D is opened) */
+.map-3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #dfeaf5;
+  color: var(--text-muted);
+  font-size: 14px;
+}

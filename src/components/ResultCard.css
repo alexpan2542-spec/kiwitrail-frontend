@@ -1,0 +1,161 @@
+/* One result row: a photo on the left, text on the right, a thin line under
+   it (ResultPanel's list). Like a Google Maps result: easy to scan. */
+.result-card {
+  position: relative; /* for the select button's ::after */
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+}
+
+.result-card:hover {
+  background: var(--hover);
+}
+
+/* The name is the select button. Its ::after is as big as the card, so
+   the whole card is its click area (the "stretched link" pattern). */
+.result-card__name {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.result-card__name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.result-card__name:focus-visible {
+  outline: none;
+}
+
+/* The focus ring goes round the whole card */
+.result-card__name:focus-visible::after {
+  outline: 2px solid var(--green-focus);
+  outline-offset: -2px; /* inside, so the panel doesn't cut it off */
+}
+
+/* Selected: the soft green row, with a green bar on the left */
+.result-card--selected,
+.result-card--selected:hover {
+  background: var(--green-soft);
+  box-shadow: inset 4px 0 0 var(--green);
+}
+
+.result-card__text {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0; /* lets long text shrink and end with "…" */
+}
+
+.result-card__name,
+.result-card__kind,
+.result-card__facts {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; /* one line each; a long name ends with "…" */
+}
+
+.result-card__name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+/* A small icon at the start of a line. Inline (not flex), so a long line
+   still ends with "…" (text-overflow only works on block text). */
+.result-card__type-icon,
+.result-card__grade {
+  margin-right: 6px;
+  vertical-align: -3px; /* line the 16px icon up with 13px text */
+}
+
+/* The type as a sign, matching GradeIcon: 16px green square (corners at the
+   same ratio, 3.5 of 24), white icon. The green comes from MARKER_COLORS
+   (set in ResultCard), so it can't drift from the markers. */
+.result-card__type-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2.5px;
+  color: #fff;
+}
+
+.result-card__kind {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.result-card__facts {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* The photo, or the type icon in the same square when there is none */
+.result-card__photo {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  object-fit: cover; /* fill the square without stretching the photo */
+  background: var(--hover);
+}
+
+.result-card__photo--icon {
+  display: grid;
+  place-items: center;
+  color: var(--text-light);
+}
+
+/* The icon squares get the theme's soft green */
+.result-card__photo--track,
+.result-card__photo--hut,
+.result-card__photo--campsite {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+
+/* The action icons under the text: light grey outlines, like Twitter's.
+   Each icon has a slot of the same width (the last one: as wide as its
+   "Completed"), so the space between the icons is always the same, and the
+   like number fits inside the heart's slot without pushing the others.
+   42px = the 24px icon + 18px (room for a 2-digit number, just). */
+.result-card__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 42px) auto;
+  justify-content: start;
+  align-items: center;
+  /* -4px: the first icon's line (not its box) lines up with the text above */
+  margin: 6px 0 0 -4px;
+  color: var(--text-light);
+}
+
+.result-card__action {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* Narrow phones (360px is common): "Mark as completed" doesn't fit in the
+   row. Show the word only when it is on ("Completed"), which is shorter. */
+@media (max-width: 399px) {
+  .result-card .mark-button:not(.mark-button--on) .mark-button__label {
+    display: none;
+  }
+}

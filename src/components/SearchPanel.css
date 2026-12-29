@@ -1,0 +1,71 @@
+/* The search card: the top of the left column (MapPage.css places it) */
+.search-panel {
+  position: relative;
+  z-index: 2; /* its dropdown hangs over the result panel below */
+  flex: none;
+
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Green band with the app name */
+.search-panel__header {
+  display: flex;
+  align-items: center; /* the logo and the name group, centred */
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--green);
+  color: #fff;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+.search-panel__logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  font-size: 14px;
+}
+
+/* Text of different sizes lines up on its baseline (the line the letters
+   stand on), not on its middle */
+.search-panel__name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.search-panel__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Right after the app name: smaller and lighter, so the name stays the
+   main thing (the name group's gap keeps them apart) */
+.search-panel__tagline {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.75;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.search-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Phones: the account photo sits on the right end of this header
+   (MapPage.css), so keep that end free */
+@media (max-width: 640px) {
+  .search-panel__header {
+    padding-right: 56px;
+  }
+}

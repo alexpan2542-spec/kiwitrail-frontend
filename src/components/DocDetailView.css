@@ -1,0 +1,316 @@
+/* What we copied from the DOC page (DocDetailView.tsx), under the photos and
+   header that ItemDetail draws */
+.doc-detail {
+  color: var(--text);
+}
+
+/* ---- "Check alerts and closures on DOC" ---- */
+.doc-detail__live {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--hover);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.doc-detail__live svg {
+  flex: none;
+  color: #9a6400;
+}
+
+/* ---- Notices: amber, like a road sign ---- */
+.doc-detail__notice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff4d6;
+  color: #5c3a00;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.doc-detail__notice-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.doc-detail__notice p,
+.doc-detail__notice ul {
+  margin: 4px 0 0;
+}
+
+.doc-detail__notice ul {
+  padding-left: 18px;
+}
+
+/* ---- Key facts: two columns of tiles; long ones take both ---- */
+.doc-detail__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.doc-detail__fact {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.doc-detail__fact.is-wide {
+  grid-column: 1 / -1;
+}
+
+.doc-detail__fact dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-light);
+}
+
+.doc-detail__fact dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.doc-detail__fact dd > svg {
+  flex: none;
+}
+
+/* ---- Highlights + intro + booking ---- */
+.doc-detail__highlights {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.doc-detail__highlights li {
+  position: relative;
+  padding-left: 20px;
+  margin-top: 4px;
+}
+
+/* A small green tick before each highlight */
+.doc-detail__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 4px;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(-45deg);
+}
+
+.doc-detail__intro {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.doc-detail__book {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.doc-detail .doc-detail__book {
+  color: #fff;
+}
+
+.doc-detail__book:hover {
+  background: var(--green-hover);
+}
+
+.doc-detail__book:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+/* ---- Open/close sections ---- */
+.doc-detail__sections {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.doc-detail__sections details {
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-detail__sections summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none; /* hide the browser's triangle: our chevron instead */
+}
+
+.doc-detail__sections summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron: down when closed, up when open */
+.doc-detail__sections summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 4px 8px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.doc-detail__sections details[open] summary::after {
+  margin-bottom: -4px;
+  transform: rotate(-135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-detail__sections summary::after {
+    transition: none;
+  }
+}
+
+.doc-detail__sections summary:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: 2px;
+}
+
+.doc-detail__sections details > :last-child {
+  margin-bottom: 14px;
+}
+
+.doc-detail__sections p,
+.doc-detail__sections ul {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.doc-detail__sections ul {
+  padding-left: 20px;
+}
+
+.doc-detail__sections h4 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.doc-detail__sections h5 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.doc-detail a {
+  color: var(--green-text);
+}
+
+/* ---- Blocks with a heading: related, contact ---- */
+.doc-detail__block {
+  margin-top: 18px;
+}
+
+.doc-detail__block h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.doc-detail__related {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A related item: a button (opens in the app) or a link (to DOC), same look */
+.doc-detail .doc-detail__related button,
+.doc-detail .doc-detail__related a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% + 16px);
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.doc-detail__related button:hover,
+.doc-detail__related a:hover {
+  background: var(--hover);
+}
+
+.doc-detail__related button:focus-visible,
+.doc-detail__related a:focus-visible {
+  outline: 2px solid var(--green-focus);
+  outline-offset: -2px;
+}
+
+.doc-detail__related-dot {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.doc-detail__related-name {
+  display: block;
+  font-weight: 500;
+}
+
+.doc-detail__related-facts {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.doc-detail__contact p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ---- Credit ---- */
+.doc-detail__source {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.doc-detail__source p {
+  margin: 0 0 4px;
+}

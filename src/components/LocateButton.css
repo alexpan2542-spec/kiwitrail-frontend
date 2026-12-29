@@ -1,0 +1,39 @@
+.locate {
+  position: relative; /* the error note sits next to the button */
+}
+
+/* While the browser looks for the position: the icon pulses */
+.map-control-button.is-locating svg {
+  animation: locate-pulse 1s ease-in-out infinite;
+}
+
+@keyframes locate-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-control-button.is-locating svg {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* To the left of the button, so it never covers the map controls */
+.locate__message {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.35;
+}

@@ -1,0 +1,30 @@
+/* The picked place's pin and name (PlaceMarker). Leaflet sizes the icon to
+   the pin; the name hangs out to its right. */
+.place-marker {
+  overflow: visible;
+}
+
+.place-marker__pin {
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+/* Next to the pin's round head. A white halo instead of a box, so it reads
+   on every map background without hiding much of it. */
+.place-marker__name {
+  position: absolute;
+  top: 5px;
+  left: calc(100% + 4px);
+  width: max-content;
+  max-width: 200px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #1967d2;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 3px #fff;
+  pointer-events: none;
+}

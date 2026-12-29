@@ -1,0 +1,47 @@
+/* The text help topics (How to use, Where our data comes from), inside
+   HelpDialog: short sections with small headings, like the Map markers key. */
+.help-topic {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.help-topic h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-text);
+}
+
+.help-topic p,
+.help-topic ul,
+.help-topic ol {
+  margin: 0;
+}
+
+.help-topic ul,
+.help-topic ol {
+  padding-left: 20px;
+}
+
+.help-topic li + li {
+  margin-top: 4px;
+}
+
+.help-topic a {
+  color: var(--green-text);
+}
+
+/* The safety line and the "not official" note */
+.help-topic__note {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--green-soft);
+}
+
+.help-topic__licence {
+  color: var(--text-muted);
+  white-space: nowrap;
+}

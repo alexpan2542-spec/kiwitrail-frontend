@@ -1,0 +1,65 @@
+/* The app sets the page to the window's height for the map; this page
+   centres a result-panel-sized frame in it */
+.detail-template {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  padding: 24px;
+  background: #eef0ea;
+  color: var(--text);
+}
+
+.detail-template__side {
+  width: 240px;
+}
+
+.detail-template__side h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.detail-template__side p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.detail-template__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-template__tabs button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.detail-template__tabs button[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green-soft);
+  font-weight: 500;
+}
+
+/* Same width and look as the result panel on the map */
+.detail-template__panel {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.detail-template__missing {
+  padding: 16px;
+  color: var(--text-muted);
+}

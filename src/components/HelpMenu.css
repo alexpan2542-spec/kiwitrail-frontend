@@ -1,0 +1,79 @@
+/* Top left of the part of the map you can see: right of the side column
+   (16px gap + 400px column), with the same 16px gap again. */
+.help-menu {
+  position: absolute;
+  top: 16px;
+  left: 432px;
+  z-index: 1000; /* above Leaflet, like the side column */
+}
+
+.help-menu__button {
+  box-shadow: var(--card-shadow);
+  border-color: transparent;
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+/* The "?" in a small circle */
+.help-menu__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.75px solid currentColor;
+  border-radius: 50%;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.help-menu__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0; /* under the button, opening to the right */
+  min-width: 220px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.help-menu__list button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.help-menu__list button:hover,
+.help-menu__list button:focus-visible {
+  background: var(--hover);
+  outline: none;
+}
+
+/* Phones: the side column covers the whole top of the screen, so Help
+   moves to the bottom middle, and its list opens upwards. */
+@media (max-width: 640px) {
+  .help-menu {
+    top: auto;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .help-menu__list {
+    top: auto;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

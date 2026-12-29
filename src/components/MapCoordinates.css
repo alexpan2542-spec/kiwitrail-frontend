@@ -1,0 +1,48 @@
+/* Bottom centre of the map: the middle of the part right of the side
+   column (the same middle as Help at the top). z-index 1000, like Leaflet's
+   controls. */
+.map-coordinates {
+  position: absolute;
+  bottom: 28px; /* the common bottom line (--map-bottom in MapView.css) */
+  left: calc(416px + (100% - 416px) / 2);
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  /* Digits all the same width, so the bar does not jump while the mouse moves */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--green);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+
+  /* Never steal the mouse from the map */
+  pointer-events: none;
+}
+
+.map-coordinates__separator {
+  opacity: 0.5;
+}
+
+/* Narrower screens: the middle gets close to the scale bar at the bottom
+   left, so the bar moves up a row */
+@media (max-width: 1080px) {
+  .map-coordinates {
+    bottom: 60px;
+  }
+}
+
+/* Phones have no mouse, and the result sheet covers the bottom: hide the bar */
+@media (max-width: 640px) {
+  .map-coordinates {
+    display: none;
+  }
+}
