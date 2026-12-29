@@ -23,7 +23,7 @@ import MapCornerControl from "./MapCornerControl";
 import LocateButton from "./LocateButton";
 import Map3DButton from "./Map3DButton";
 import WholeNzButton from "./WholeNzButton";
-import { NZ_CENTER, NZ_ZOOM } from "../map/nzView";
+import { NZ_CENTER, NZ_ZOOM, showWholeNz } from "../map/nzView";
 import { HAS_3D } from "../map/has3d";
 import {
   BASE_LAYERS,
@@ -96,6 +96,16 @@ function MapView({
         className="map-view"
         center={NZ_CENTER}
         zoom={NZ_ZOOM}
+        // The first view: all of NZ, right of the side column (as after the
+        // "Show all of New Zealand" button). The side column's space depends
+        // on the map's size, known only now. whenReady runs once the map
+        // exists and before its children (markers, the area watcher) first
+        // read the view, so they all start from this one. Leaflet calls it
+        // with `this` = the map (react-leaflet's type has no arguments), so
+        // a `function`, not an arrow function (an arrow has no own `this`).
+        whenReady={function (this: LeafletMap) {
+          showWholeNz(this, false);
+        }}
         // The left column covers the top-left corner: zoom buttons go bottom right
         zoomControl={false}
       >

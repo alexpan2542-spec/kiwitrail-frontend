@@ -1,6 +1,5 @@
 import { useMap } from "react-leaflet";
-import { NZ_BOUNDS } from "../map/nzView";
-import { flyPadding } from "../map/visibleArea";
+import { showWholeNz } from "../map/nzView";
 
 // The "show all of New Zealand" button in the map's corner stack (above
 // "my location"): flies back out to both islands, in the part of the map the
@@ -10,22 +9,13 @@ import { flyPadding } from "../map/visibleArea";
 export default function WholeNzButton() {
   const map = useMap();
 
-  function showWholeNz() {
-    const { topLeft, bottomRight } = flyPadding(map);
-    map.flyToBounds(NZ_BOUNDS, {
-      paddingTopLeft: topLeft,
-      paddingBottomRight: bottomRight,
-      duration: 1.5,
-    });
-  }
-
   return (
     <button
       type="button"
       className="map-control-button"
       aria-label="Show all of New Zealand"
       title="Show all of New Zealand"
-      onClick={showWholeNz}
+      onClick={() => showWholeNz(map, true)}
     >
       {/* Four corners: the usual "fit everything in the view" icon */}
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
